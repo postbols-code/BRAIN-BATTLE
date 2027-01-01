@@ -1,4 +1,4 @@
-name: Build BRAIN BATTLE V3
+name: Build BRAIN BATTLE V4
 
 on: [push, workflow_dispatch]
 
@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -o BRAIN_BATTLE_V3*.zip
+        run: unzip -o BRAIN_BATTLE_V4*.zip
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -48,6 +48,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BRAIN-BATTLE-V3-APK
+          name: BRAIN-BATTLE-V4-APK
           path: '**/build/outputs/apk/debug/*.apk'
           if-no-files-found: error
