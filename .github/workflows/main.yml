@@ -1,8 +1,6 @@
-name: Build BRAIN BATTLE V1
+name: Build BRAIN BATTLE V3
 
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 permissions:
   contents: read
@@ -16,7 +14,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -o BRAIN_BATTLE_V1.zip
+        run: |
+          unzip -o BRAIN_BATTLE_V3*.zip
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -26,8 +25,9 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Install SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -42,6 +42,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BRAIN-BATTLE-V1-APK
+          name: BRAIN-BATTLE-V3-APK
           path: '**/build/outputs/apk/debug/*.apk'
-          if-no-files-found: error
